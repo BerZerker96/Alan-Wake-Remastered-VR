@@ -61,19 +61,8 @@ Virtual Desktop / VDXR, Meta, Pimax, WMR).
 ---
 
 ## 📕 READ THIS BEFORE PLAYING OR REPORTING
-
-These rules hold for every mod on this VR framework. Setups that break them are not supported, and reports from them are answered with this list.
-
-- ⚠️ **Motion smoothing must be OFF.** Oculus ASW, SteamVR Motion Smoothing, Virtual Desktop SSW and Pimax Smart Smoothing halve the frame rate and invent every other frame. Motion warps, and the world seems to change scale when you turn.
-  - **Oculus:** Ctrl + Numpad 1 while the game runs, or Oculus Debug Tool → ASW Off.
-  - **SteamVR:** per-app Motion Smoothing off.
-  - **Virtual Desktop:** SSW off.
-  - **Pimax Play:** Smart Smoothing off.
-- ⚠️ **Use AWRVR alone, installed once.** Don't run other mods for this game at the same time: anti-aliasing / TAA fixes, other VR mods, ASI loaders with other plugins, ReShade, camera / FOV tools. AWRVR already has these settings in its own panel.
-- ⚠️ **No FOV cropping.** The Oculus Debug Tool FOV-Tangent Multiplier and similar runtime settings change the field of view the mod is given. Set them back to full.
-- ⚠️ **Picture problems:** test without upscaling (DLSS / resolution scale) and at render scale 1.0 first.
+.
 - ⚠️ **Reports:** send `AWRVR\awrvr.log` and `AWRVR\xrhost.log` from the same run (they are rewritten at every start; the run before is kept as `*.prev.log`). Include the mod version, your headset and VR software, and what you did when it went wrong. Easiest: **VR panel → View → Make a report folder**, and **Mark an issue in the log** at the moment you see it.
-- ⚠️ **Setup check:** search the log for **SETUP**. The problems are framed in ===== lines, and the VR panel's status line shows *SETUP: n problems*. Fix every SETUP problem before reporting.
 
 ---
 
@@ -92,36 +81,6 @@ These rules hold for every mod on this VR framework. Setups that break them are 
 | Screenshot | *(map it)* | **Delete** |
 
 Changes apply at once and are saved when the menu closes.
-
----
-
-## ⌨️🎮 HOTKEYS TAB
-
-Every important function can be put on **any keyboard key** (with Ctrl / Shift / Alt), the **middle / side mouse
-buttons** and / or **any controller button or combo** (e.g. `LB+Y`):
-
-| Device | What can be bound |
-|---|---|
-| ⌨️ Keyboard | every key, with Ctrl / Shift / Alt |
-| 🖱️ Mouse | middle button, side buttons 4 / 5 (with modifiers) |
-| 🎮 Xbox / XInput pads (any of the 4 slots, Steam Input, DS4Windows…) | every button, LT / RT, combos |
-| 🕹️ Other controllers — DualShock / DualSense, sticks, wheels, generic pads (DirectInput) | buttons 1-32, two hats, axes pushed past 60 % (triggers, pedals, sticks), combos |
-
-- A key without Ctrl / Shift / Alt also works while you hold Shift to sprint.
-- A combo wins over its parts: with `LB` and `LB+Y` both bound, pressing `LB+Y` fires only `LB+Y`; `LB` alone then fires
-  when you let go of it. The game does not see a combo's buttons while all of them are held.
-- When the panel closes, the game sees your controllers again only after every button on every controller is released.
-- **The VR panel works with every controller:** Xbox pads as usual. DirectInput controllers use PlayStation layout:
-  hat / left stick to move, Cross = select, Circle = back, Triangle = default, L1 / R1 = tabs, L3 + R3 = open / close.
-
-1. Open the VR panel → **Hotkeys** tab.
-2. Select a function, press **A / Enter / click** — then press the key, button or combo (**Esc** cancels).
-3. **Right click / Left** clears it, **Y** restores the default. While it listens, **Esc** or a **right click** cancels.
-
-About 25 functions: head aim mode, first person, true stereo on / off, stereo method, recenter, HUD, flat screen, screenshot, theater
-size, cutscene mode, swap eyes, world scale, first-person eye position, level horizon, camera shake, foveated
-rendering, matched view, anti-aliasing, motion blur, frame cap, the panel itself. Only the six that had keys before
-come with a default — the rest are empty for you to fill. Saved as `hotkey_<name>` in `awrvr_config.txt`.
 
 ---
 
@@ -185,23 +144,6 @@ Fine-tune in **Camera** if needed. *Near clip in first person* hides the inside 
 
 All settings are in the VR menu (with help texts) and in `awrvr_config.txt`.
 
-| Key | Default | |
-|---|---|---|
-| `vr_mode` | synced | synced · native (true stereo) · aer · head · screen |
-| `matched_view` | true | effects (flashlight, light shafts, AO, shadows) correct in both eyes |
-| `hud_mode` | scale | scale · safe · panel · off |
-| `ui_scale` / `ui_depth` | 0.42 / 1.3 | HUD size and distance |
-| `first_person` | false | **End** toggles it |
-| `fp_eye_height` / `fp_offset_z` | 0.60 / 0.60 | first-person eye position |
-| `head_aim` | aiming | off · always · aiming (while L2 / LT / right mouse is held) |
-| `head_aim_smoothing` / `head_aim_from_eyes` | 0.3 / true | tremor filter · the aim ray starts at your eyes |
-| `camera_shake` | 0.0 | 0 = no camera shake, 1 = the game's own |
-| `fov_mode` | unseen | foveated rendering: `unseen` (only what an eye never shows is coarse) · quality · balanced · performance · off |
-| `render_scale` | 1.0 | lower it for more speed (restart) |
-| `upscaler_fresh_each_eye` | false | DLSS / FSR / XeSS: never blend one eye's picture into the other's |
-| `theater_size` | 100 | cutscene screen size in degrees |
-| `swap_eyes` | false | turn on if depth looks inside out |
-
 ---
 
 ## 🛠️ TROUBLESHOOTING
@@ -210,22 +152,6 @@ All settings are in the VR menu (with help texts) and in `awrvr_config.txt`.
 |---|---|
 | 📄 Logs | `AWRVR\awrvr.log` and `AWRVR\xrhost.log` (the run before: `*.prev.log`) — or *View → Make a report folder*. Search the log for **SETUP** first |
 | 🔒 Game folder not writable | Config, log and cache go to `%LOCALAPPDATA%\AWRVR` instead (the log says so) |
-| ❌ No log at all | DLL not loaded — check the name and folder; Smart App Control can block unsigned DLLs |
-| 🌑 Nothing in the headset | Read `xrhost.log` — it names the active runtime |
-| 🐌 Low frame rate | Lower *Render scale*, try *Foveated rendering*, try *Alternate eye* |
-| 🔁 Depth inside out | Turn on *Swap eyes* |
-| 👻 Doubled image | *Game anti-aliasing → Off*; with DLSS / DLAA try *Upscaler: fresh image each eye* |
-| 🎞️ Frame generation | Turn it off (DLSS-G / FSR FG / OptiScaler FG) - the panel shows *FRAME GENERATION ON* |
-
----
-
-## 🧪 STATUS
-
-Built, discovery checked on the real game exe, run through a D3D12 test under Wine, shaders compiled, unit tests and a
-speed-hack test pass. **Played in a headset:** synchronized / alternate eye, first person and the theater.
-**Not yet confirmed in the headset:** true stereo (it froze in 0.8.1 — 0.10.0 adds protection and a precise log of
-where it stops; 0.10.5 adds GPU-loss detection and safer resource handling), the hotkeys tab, the mouse cursor and
-the 0.9.0 – 0.10.3 fixes — please send `awrvr.log` and `xrhost.log`.
 
 ---
 
